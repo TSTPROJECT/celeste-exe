@@ -1,5 +1,5 @@
 // All sound is made here with Web Audio (no audio files). Nothing plays before the visitor asks for it.
-import { music } from './music.js?v=20';
+import { music } from './music.js?v=22';
 let ctx = null, master = null, on = false;
 
 function build() {
