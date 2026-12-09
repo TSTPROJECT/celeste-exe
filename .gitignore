@@ -1,0 +1,5 @@
+/assets-source/
+/docs/
+/.claude/
+.wrangler/
+*.local.txt
