@@ -1,7 +1,7 @@
 // Ink burst: a spiky blot with drips, after Celeste's ink eye.
 // Once it has landed it behaves like a living virus mass: the body breathes and every spike
 // stretches, shrinks and bends on its own rhythm (the path is rebuilt each frame).
-import { createVirus } from './virus3d.js?v=20';
+import { createVirus } from './virus3d.js?v=22';
 const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const CX = 200, CY = 200, N = 15;
 const pt = (a, d) => [CX + Math.cos(a) * d, CY + Math.sin(a) * d];

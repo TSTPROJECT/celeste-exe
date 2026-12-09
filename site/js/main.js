@@ -1,7 +1,7 @@
 // CELESTE.EXE — page behaviour. Fiction only: nothing here stores, sends or reads anything about the visitor.
-import { mountBursts } from './ink.js?v=20';
-import { sound } from './audio.js?v=20';
-import { mountOrbit } from './orbit.js?v=20';
+import { mountBursts } from './ink.js?v=22';
+import { sound } from './audio.js?v=22';
+import { mountOrbit } from './orbit.js?v=22';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,7 +19,8 @@ mountBursts();
 /* ---------- lite mode: auto on modest hardware, and a manual switch */
 const liteBtn = $('#lite-toggle');
 const setLite = (v) => { root.classList.toggle('lite', v); liteBtn.setAttribute('aria-pressed', String(v)); };
-setLite((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (small.matches && !finePointer.matches));
+// phones get the full show; only really weak hardware starts in lite
+setLite(Boolean((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)));
 liteBtn.addEventListener('click', () => { setLite(!isLite()); sound.tick(); });
 
 /* ---------- sound toggle */
@@ -253,7 +254,7 @@ const sceneHTML = (step) => `
 const fillBar = (scene, n) => $$('.scene__bar i', scene).forEach((c, i) => c.classList.toggle('on', i < n));
 let pinned = null, curStep = -1;
 function buildHost() {
-  const stacked = small.matches || reduced.matches;
+  const stacked = reduced.matches; // phones keep the pinned 3D computer (laid out top to bottom in CSS)
   host.classList.toggle('is-stacked', stacked); curStep = -1;
   if (stacked) {
     scenesBox.innerHTML = stepText.map((t, i) => `<div class="still"><p class="still__cap"><b class="mono">${i + 1}</b><span>${t}</span></p>${sceneHTML(i)}</div>`).join('');
